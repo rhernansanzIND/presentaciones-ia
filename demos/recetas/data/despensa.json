@@ -1,0 +1,13 @@
+[
+  {"item": "huevos", "cantidad": 3},
+  {"item": "patatas", "cantidad": 2},
+  {"item": "cebolla", "cantidad": 1},
+  {"item": "aceite oliva", "cantidad": 500},
+  {"item": "sal", "cantidad": 1},
+  {"item": "leche", "cantidad": 1000},
+  {"item": "arroz", "cantidad": 500},
+  {"item": "calabaza", "cantidad": 1},
+  {"item": "zanahoria", "cantidad": 2},
+  {"item": "azucar", "cantidad": 500},
+  {"item": "canela rama", "cantidad": 2}
+]

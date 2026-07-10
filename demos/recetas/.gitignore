@@ -1,0 +1,9 @@
+# Memoria / estado de las demos · NO commitear contenido sensible
+
+# Estado del catador (lo regenera tools/catar.py): un fichero por plato
+catador-estado/
+
+# Cosas que el agente puede dejar caer en el directorio durante una demo
+*.tmp
+*.log
+.DS_Store

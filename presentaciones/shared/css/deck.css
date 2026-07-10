@@ -1,0 +1,521 @@
+/* ============================================================
+   Deck — Sistema de diseño
+   Replica del estilo de la charla "Agentic Engineering".
+   Pensado para presentaciones HTML simples, sin build.
+   ============================================================ */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root {
+  /* Paleta — corporativa Indra ("Tech for the future") */
+  --bg: #f6f8f8;             /* blanco roto frío */
+  --text: #0d2e38;           /* petróleo de texto */
+  --secondary: #5d7178;      /* gris petróleo */
+  --crimson: #0a6e87;        /* acento principal: teal-azul Indra */
+  --accent-light: #0a6e8714; /* acento muy tenue (fondos) */
+  --border: #d7dede;
+  --code-bg: #eef2f2;
+
+  /* Escala tipográfica fluida */
+  --title-size: clamp(2rem, 5vw, 4rem);
+  --h2-size: clamp(1.5rem, 3.5vw, 2.6rem);
+  --h3-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  --body-size: clamp(0.8rem, 1.4vw, 1.05rem);
+  --small-size: clamp(0.7rem, 1.1vw, 0.88rem);
+
+  /* Espaciado */
+  --pad: clamp(1.5rem, 4vw, 4rem);
+
+  /* Fuentes */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+/* ---------- 2. Reset mínimo ---------- */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  font-family: var(--font-sans);
+}
+
+a { color: inherit; }
+
+/* ---------- 3. Slide base ---------- */
+.slide {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  padding: var(--pad);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  text-align: center;
+  display: none;            /* el JS muestra solo la activa */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.slide.is-active { display: flex; }
+
+/* Contenedor interior: limita el ancho del contenido */
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: min(900px, 100%);
+}
+
+/* ---------- 4. Tipografía ---------- */
+h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--title-size);
+  color: var(--text);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--h2-size);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.2;
+  display: inline-block;
+  position: relative;
+}
+
+h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--h3-size);
+  color: var(--crimson);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p { line-height: 1.5; }
+
+.small {
+  font-size: var(--small-size);
+  color: var(--secondary);
+}
+
+.mono { font-family: var(--font-mono); }
+.crimson { color: var(--crimson); }
+.muted { color: var(--secondary); }
+
+/* Título con subrayado de acento */
+h2.underlined::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: clamp(0.4rem, 1vh, 0.8rem) auto 0;
+  background: var(--crimson);
+}
+
+/* ---------- 5. Separadores y espaciadores ---------- */
+.diamond-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 300px;
+  margin: clamp(0.8rem, 2vh, 1.5rem) auto;
+}
+.diamond-rule::before,
+.diamond-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.diamond-rule span {
+  color: var(--crimson);
+  font-size: 0.7rem;
+}
+
+.spacer { height: clamp(0.8rem, 2vh, 1.5rem); }
+.spacer-sm { height: clamp(0.4rem, 1vh, 0.7rem); }
+
+/* ---------- 6. Rejillas y tarjetas ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  text-align: left;
+  align-items: start;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+  text-align: left;
+  align-items: start;
+}
+
+.grid-2:has(> .card:nth-child(4):last-child),
+.grid-3:has(> .card:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Tarjeta con barra de acento a la izquierda (patrón más usado) */
+.card {
+  border-left: 2px solid var(--crimson);
+  padding-left: 0.8em;
+  font-size: var(--small-size);
+  text-align: left;
+}
+.card + .card { margin-top: 0.8em; }
+.grid-2 > .card,
+.grid-3 > .card,
+.grid-2 > .card + .card,
+.grid-3 > .card + .card { margin-top: 0; }
+.card strong { color: var(--text); }
+
+/* Lista de puntos alineada a la izquierda y centrada en bloque */
+.bullets {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.bullets p { margin: 0; }
+
+/* Prefijo numérico de ancho fijo: alinea los separadores en columna */
+.bullets .num {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bullets .dot {
+  display: inline-block;
+  padding: 0 0.4em;
+}
+
+/* ---------- 7. Chips de "anatomía" (etiqueta + valor) ---------- */
+.anatomy-stamp {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  max-width: 880px;
+  margin: clamp(0.6rem, 1.6vh, 1.1rem) auto 0;
+}
+.chip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.28em 0.7em;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  text-align: left;
+}
+.chip b {
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+}
+.chip .val {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+/* ---------- 8. Bloques de código ---------- */
+pre {
+  text-align: left;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1em 1.2em;
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+  line-height: 1.6;
+  overflow: auto;
+  max-width: 820px;
+  margin: 0 auto;
+}
+code { font-family: var(--font-mono); }
+:not(pre) > code {
+  background: var(--accent-light);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* ---------- 9. Imágenes ---------- */
+img.bordered {
+  max-width: 100%;
+  max-height: 60vh;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ============================================================
+   10. Layouts especiales (modificadores sobre .slide)
+   ============================================================ */
+
+/* -- Portada / cierre -- */
+.slide--cover h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+
+/* -- Sección (divisor con numeral romano y título grande) -- */
+.slide--section .roman {
+  color: var(--secondary);
+  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 400;
+}
+.slide--section h2 {
+  font-size: var(--title-size);
+  color: var(--crimson);
+  line-height: 1.12;
+}
+
+/* Fondo opcional con "lavado" claro encima, para secciones/portadas.
+   Uso: <section class="slide slide--section has-bg" style="background-image:url(...)"> */
+.slide.has-bg {
+  background-position: 50% center;
+  background-size: cover;
+}
+.slide.has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(250, 250, 250, 0.82);
+}
+.slide.has-bg .slide-inner { z-index: 1; position: relative; }
+
+/* -- Statement (frase grande en crimson) -- */
+.slide--statement h2 {
+  max-width: 750px;
+  margin: 0 auto;
+  color: var(--crimson);
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+}
+
+/* ============================================================
+   11. Cromo global (badge de autor + contador)
+   ============================================================ */
+.author-badge,
+.slide-counter {
+  position: fixed;
+  bottom: clamp(0.8rem, 1.5vh, 1.5rem);
+  z-index: 100;
+  font-family: var(--font-sans);
+  font-size: var(--small-size);
+  color: var(--secondary);
+}
+.author-badge { left: clamp(0.8rem, 1.5vw, 1.5rem); }
+.slide-counter { right: clamp(0.8rem, 1.5vw, 1.5rem); }
+.author-badge a { text-decoration: none; }
+.author-badge a:hover { color: var(--crimson); }
+.slide-counter .current { color: var(--crimson); font-weight: 700; }
+
+/* ============================================================
+   12. Fragmentos (revelado por pasos, como el v-click de Slidev)
+   Marca elementos con class="fragment". Aparecen al avanzar.
+   ============================================================ */
+.fragment {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.fragment.is-visible { opacity: 1; }
+
+/* ============================================================
+   13. Vista general (overview) — tecla "o"
+   ============================================================ */
+body.overview { overflow: auto; background: #111; }
+body.overview .slide {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;       /* 16:9 */
+  display: block;
+  margin: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transform: none;
+}
+body.overview .deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  padding: 18px;
+}
+body.overview .slide .slide-inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.42);
+  transform-origin: top left;
+  width: 238%;
+  height: 238%;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+body.overview .slide.is-active { border-color: var(--crimson); }
+body.overview .author-badge,
+body.overview .slide-counter { display: none; }
+
+/* ============================================================
+   15. Utilidades de contenido reutilizables
+   ============================================================ */
+
+/* Párrafo introductorio grande */
+.lead {
+  font-size: var(--h3-size);
+  color: var(--text);
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.45;
+}
+
+/* Etiqueta / pill en línea */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.15em 0.6em;
+  background: var(--bg);
+}
+.tag--solid { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+.ok { color: #1a7f37; }
+
+/* La pill, cuando va sobre un título, siempre en su propia línea (eyebrow) */
+.slide-inner > .tag {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.7rem;
+}
+
+/* Comparativa a dos paneles */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+.panel {
+  border: 1px solid var(--border);
+  padding: 1rem 1.1rem;
+  background: #fff;
+}
+.panel--accent { border-left: 3px solid var(--crimson); }
+.panel--muted { background: var(--accent-light); }
+.panel h4 { margin: 0 0 0.5rem; font-size: 1rem; }
+.panel ul { margin: 0; padding-left: 1.1em; }
+.panel li { font-size: var(--small-size); margin: 0.32em 0; line-height: 1.35; color: var(--text); }
+
+/* Lista de pasos numerada */
+.steps {
+  counter-reset: step;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+.steps .step {
+  position: relative;
+  padding-left: 2.3rem;
+  font-size: var(--small-size);
+  line-height: 1.4;
+}
+.steps .step::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1em;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Variante: número y texto centrados en la misma línea */
+.steps--center .step {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-left: 0;
+}
+.steps--center .step::before {
+  position: static;
+  top: auto;
+  transform: none;
+  flex: 0 0 auto;
+}
+.steps--center .step-label { display: inline; }
+
+/* Tabla con estilo del deck */
+table.deck-table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: var(--small-size);
+  max-width: 880px;
+}
+.deck-table th,
+.deck-table td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.8em;
+  text-align: left;
+  vertical-align: top;
+}
+.deck-table th { background: var(--accent-light); color: var(--text); font-weight: 700; }
+.deck-table tr td:first-child { font-weight: 600; }
+
+/* Contenedor de diagramas SVG */
+.flow { width: 100%; }
+.flow svg { width: 100%; max-width: 940px; height: auto; display: block; margin: 0 auto; }
+
+
+/* ---------- 14. Impresión / export PDF ---------- */
+@media print {
+  html, body { background: #fff; }
+  .slide {
+    position: relative;
+    display: flex !important;
+    page-break-after: always;
+    height: 100vh;
+  }
+  .author-badge, .slide-counter { position: absolute; }
+}

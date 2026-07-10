@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA Context · Contexto de IA compartido para tu equipo · DATARET</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Estilos y navegación COMPARTIDOS -->
+  <link rel="stylesheet" href="../shared/css/deck.css?v=20260706-ia-context">
+  <style>
+    /* Ajustes locales muy pequeños para esta charla */
+    pre.tree { font-size: clamp(0.62rem, 1.05vw, 0.82rem); line-height: 1.5; }
+    .flow svg { width: 100%; height: auto; }
+    .filetag {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      color: var(--crimson);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="author-badge">IA Context · <a href="#">DATARET</a></div>
+  <div class="slide-counter"><span class="current">1</span> / <span class="total">0</span></div>
+
+  <!-- ============================================================ 1 · Portada -->
+  <section class="slide slide--cover">
+    <div class="slide-inner">
+      <p class="small" style="letter-spacing:0.2em;text-transform:uppercase;font-weight:700;">DATARET · 2026</p>
+      <div class="spacer"></div>
+      <h1>IA Context</h1>
+      <div class="diamond-rule"><span>◆</span></div>
+      <h2 style="color:var(--secondary);font-weight:400;font-style:italic;">Un solo contexto de IA para todo el equipo</h2>
+      <div class="spacer"></div>
+      <p class="small">Reglas, skills, prompts, memoria y MCPs — escritos una vez, para cualquier asistente</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 · Statement problema -->
+  <section class="slide slide--statement">
+    <div class="slide-inner">
+      <h2 style="color:var(--text);">Tu asistente de IA es tan bueno<br>como el <strong>contexto</strong> que le das.</h2>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="font-size:var(--h3-size);color:var(--crimson);font-weight:700;">Sin contexto, escribe código genérico que ignora tu arquitectura, tus normas y tu forma de trabajar.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 · Objetivo de hoy -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">Qué veremos hoy</h2>
+      <p class="small" style="margin-top:0.3rem;">Salir entendiendo qué es IA Context y por qué lo usamos.</p>
+      <div class="spacer-sm"></div>
+      <div class="bullets">
+        <p class="fragment small"><span class="num"><strong class="crimson">1</strong></span><span class="dot">·</span>El <strong>problema</strong>: cada asistente habla su idioma y el contexto no se comparte.</p>
+        <p class="fragment small"><span class="num"><strong class="crimson">2</strong></span><span class="dot">·</span>La <strong>idea</strong>: una única fuente de verdad en <code>.aicontext/</code>.</p>
+        <p class="fragment small"><span class="num"><strong class="crimson">3</strong></span><span class="dot">·</span>Cómo se <strong>usa</strong>: <code>init</code> → configurar → <code>install</code>.</p>
+        <p class="fragment small"><span class="num"><strong class="crimson">4</strong></span><span class="dot">·</span>Cómo se <strong>comparte</strong> con el equipo y se versiona.</p>
+        <p class="fragment small"><span class="num"><strong class="crimson">5</strong></span><span class="dot">·</span>Conceptos clave: <strong>workspaces</strong>, <strong>runtimes</strong>, <strong>paquetes</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ S1 · Sección Problema -->
+  <section class="slide slide--section">
+    <div class="slide-inner">
+      <div class="roman">Parte I</div>
+      <div class="spacer-sm"></div>
+      <h2>El problema</h2>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="font-size:var(--h3-size);font-style:italic;color:var(--crimson);">Configurar el contexto hoy es manual, fragmentado y no escala</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 · Cada asistente, su formato -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="tag">Problema 1</span>
+      <h2 class="underlined" style="margin-top:0.5rem;">Cada asistente, su propio formato</h2>
+      <p class="small">La misma información hay que escribirla de forma distinta para cada herramienta.</p>
+      <div class="spacer-sm"></div>
+      <table class="deck-table">
+        <tr><th>Recurso</th><th>GitHub Copilot</th><th>Claude Code</th><th>OpenCode</th></tr>
+        <tr><td>Reglas</td><td class="filetag">.github/instructions/</td><td class="filetag">.claude/rules/</td><td class="filetag">.opencode/instructions/</td></tr>
+        <tr><td>Skills</td><td class="filetag">.github/skills/</td><td class="filetag">.claude/skills/</td><td class="filetag">.opencode/skills/</td></tr>
+        <tr><td>Prompts</td><td class="filetag">.github/prompts/</td><td class="filetag">.claude/commands/</td><td class="filetag">.opencode/commands/</td></tr>
+        <tr><td>MCP</td><td class="filetag">.vscode/mcp.json</td><td class="filetag">.mcp.json</td><td class="filetag">.opencode/opencode.json</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.7rem;font-style:italic;color:var(--secondary);">Mantener 3 asistentes = duplicar el mismo contenido en muchos ficheros y formatos.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5 · No se comparte -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="tag">Problema 2</span>
+      <h2 class="underlined" style="margin-top:0.5rem;">El contexto no se comparte entre proyectos</h2>
+      <div class="spacer-sm"></div>
+      <div style="text-align:left;max-width:780px;margin:0 auto;">
+        <div class="card">La organización define <strong>estándares de código, seguridad y arquitectura</strong>… pero no hay forma nativa de distribuirlos.</div>
+        <div class="card">Los equipos acaban <strong>copiando y pegando</strong> reglas entre repos.</div>
+        <div class="card">Sin <strong>versionado</strong>, sin imports selectivos, sin un único punto de actualización.</div>
+        <div class="card">Cuando cambias una norma, hay que <strong>ir repo por repo</strong> a mano.</div>
+      </div>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="color:var(--crimson);font-weight:600;">Cada desarrollador reinventa su setup. No es una capacidad de equipo.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ S2 · Sección Solución -->
+  <section class="slide slide--section">
+    <div class="slide-inner">
+      <div class="roman">Parte II</div>
+      <div class="spacer-sm"></div>
+      <h2>La solución</h2>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="font-size:var(--h3-size);font-style:italic;color:var(--crimson);">Escríbelo una vez. Que llegue a todos los asistentes, solo.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 · La idea -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">La idea: una única fuente de verdad</h2>
+      <p class="small">Todo el contexto vive en <code>.aicontext/</code>. Un <strong>motor de enlace</strong> lo traduce al formato de cada asistente.</p>
+      <div class="spacer-sm"></div>
+      <div class="flow">
+        <svg viewBox="0 0 1000 300" role="img" aria-label="Una fuente de verdad se traduce a cada asistente">
+          <defs>
+            <marker id="ah" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--crimson)"/></marker>
+          </defs>
+          <!-- fuente -->
+          <rect x="40" y="105" width="220" height="90" rx="8" fill="var(--accent-light)" stroke="var(--crimson)" stroke-width="1.75"/>
+          <text x="150" y="140" text-anchor="middle" fill="var(--text)" style="font-family:var(--font-mono);font-size:15px;font-weight:600;">.aicontext/</text>
+          <text x="150" y="163" text-anchor="middle" fill="var(--secondary)" style="font-size:11px;">reglas · skills · prompts</text>
+          <text x="150" y="179" text-anchor="middle" fill="var(--secondary)" style="font-size:11px;">memoria · MCPs · agentes</text>
+          <!-- motor -->
+          <rect x="360" y="120" width="150" height="60" rx="7" fill="#fff" stroke="var(--crimson)" stroke-width="1.5"/>
+          <text x="435" y="145" text-anchor="middle" fill="var(--text)" style="font-size:12.5px;font-weight:600;">Link engine</text>
+          <text x="435" y="163" text-anchor="middle" fill="var(--crimson)" style="font-size:10px;">aicontext install</text>
+          <line x1="260" y1="150" x2="358" y2="150" stroke="var(--crimson)" stroke-width="1.5" marker-end="url(#ah)"/>
+          <!-- asistentes -->
+          <rect x="640" y="30" width="300" height="58" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="660" y="55" fill="var(--text)" style="font-size:12.5px;font-weight:600;">GitHub Copilot</text>
+          <text x="660" y="74" fill="var(--secondary)" style="font-family:var(--font-mono);font-size:10px;">.github/instructions · .vscode/mcp.json</text>
+
+          <rect x="640" y="121" width="300" height="58" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="660" y="146" fill="var(--text)" style="font-size:12.5px;font-weight:600;">Claude Code</text>
+          <text x="660" y="165" fill="var(--secondary)" style="font-family:var(--font-mono);font-size:10px;">.claude/rules · .mcp.json</text>
+
+          <rect x="640" y="212" width="300" height="58" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="660" y="237" fill="var(--text)" style="font-size:12.5px;font-weight:600;">OpenCode</text>
+          <text x="660" y="256" fill="var(--secondary)" style="font-family:var(--font-mono);font-size:10px;">.opencode/instructions · opencode.json</text>
+          <!-- flechas motor → asistentes -->
+          <line x1="510" y1="145" x2="638" y2="60" stroke="var(--crimson)" stroke-width="1.25" marker-end="url(#ah)"/>
+          <line x1="510" y1="150" x2="638" y2="150" stroke="var(--crimson)" stroke-width="1.25" marker-end="url(#ah)"/>
+          <line x1="510" y1="155" x2="638" y2="240" stroke="var(--crimson)" stroke-width="1.25" marker-end="url(#ah)"/>
+        </svg>
+      </div>
+      <p class="small" style="margin-top:0.6rem;font-style:italic;">Tú editas <strong>un</strong> sitio. IA Context genera los ficheros que cada asistente espera.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 · Estructura .aicontext -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">Dentro de <code>.aicontext/</code></h2>
+      <p class="small">La estructura es siempre la misma, independiente del asistente.</p>
+      <div class="spacer-sm"></div>
+      <pre class="tree"><code>.aicontext/                  <span class="muted"># Única fuente de verdad</span>
+├── manifest.yaml            <span class="muted"># Asistentes, paquetes, MCPs</span>
+├── rules/                   <span class="muted"># Normas siempre activas</span>
+├── skills/                  <span class="muted"># Conocimiento bajo demanda</span>
+├── prompts/                 <span class="muted"># Comandos reutilizables</span>
+├── agents/                  <span class="muted"># Agentes especializados</span>
+├── memory/                  <span class="muted"># Contexto persistente</span>
+├── mcps/                    <span class="muted"># Servidores MCP (herramientas)</span>
+├── tools/                   <span class="muted"># Descriptores de herramientas</span>
+└── packages/                <span class="muted"># Descargados de repos remotos</span>
+    └── company-standards/   <span class="muted"># Estándares de la organización</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8 · Un fichero, muchos destinos -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">Un fichero, muchos destinos</h2>
+      <p class="small">Escribes una regla una sola vez y aparece donde cada asistente la busca.</p>
+      <div class="spacer-sm"></div>
+      <div class="compare">
+        <div class="panel panel--accent">
+          <p class="mono small">Escribes esto:</p>
+          <pre><code>.aicontext/rules/
+   coding-style.md</code></pre>
+          <p class="small">Una única regla, en Markdown plano.</p>
+        </div>
+        <div class="panel panel--muted">
+          <p class="mono small">IA Context genera:</p>
+          <pre><code>.github/instructions/
+   coding-style.instructions.md
+
+.claude/rules/
+   coding-style.md
+
+.opencode/instructions/
+   coding-style.md</code></pre>
+        </div>
+      </div>
+      <p class="small" style="margin-top:0.7rem;font-style:italic;color:var(--secondary);">Si mañana añades un asistente nuevo, no reescribes nada: vuelves a instalar.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ S3 · Sección Cómo se usa -->
+  <section class="slide slide--section">
+    <div class="slide-inner">
+      <div class="roman">Parte III</div>
+      <div class="spacer-sm"></div>
+      <h2>Cómo se usa</h2>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="font-size:var(--h3-size);font-style:italic;color:var(--crimson);">Tres pasos: inicializar, configurar, instalar</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 · Los tres comandos -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">De cero a asistente con contexto</h2>
+      <div class="spacer-sm"></div>
+      <div class="flow">
+        <svg viewBox="0 0 1000 130" role="img" aria-label="Flujo init configurar install">
+          <defs>
+            <marker id="ahF" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--secondary)"/></marker>
+          </defs>
+          <rect x="30" y="35" width="230" height="60" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="145" y="60" text-anchor="middle" fill="var(--text)" style="font-family:var(--font-mono);font-size:13px;font-weight:600;">aicontext init</text>
+          <text x="145" y="79" text-anchor="middle" fill="var(--secondary)" style="font-size:10.5px;">crea .aicontext/</text>
+          <line x1="260" y1="65" x2="345" y2="65" stroke="var(--secondary)" stroke-width="1.25" marker-end="url(#ahF)"/>
+          <rect x="350" y="35" width="270" height="60" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="485" y="60" text-anchor="middle" fill="var(--text)" style="font-family:var(--font-mono);font-size:13px;font-weight:600;">aicontext console</text>
+          <text x="485" y="79" text-anchor="middle" fill="var(--secondary)" style="font-size:10.5px;">elige asistentes, paquetes, MCPs</text>
+          <line x1="620" y1="65" x2="705" y2="65" stroke="var(--secondary)" stroke-width="1.25" marker-end="url(#ahF)"/>
+          <rect x="710" y="35" width="260" height="60" rx="6" fill="var(--accent-light)" stroke="var(--crimson)" stroke-width="1.5"/>
+          <text x="840" y="60" text-anchor="middle" fill="var(--text)" style="font-family:var(--font-mono);font-size:13px;font-weight:600;">aicontext install</text>
+          <text x="840" y="79" text-anchor="middle" fill="var(--crimson)" style="font-size:10.5px;">genera y enlaza todo</text>
+        </svg>
+      </div>
+      <div class="spacer-sm"></div>
+      <pre><code>cd your-project
+
+aicontext init        <span class="muted"># 1. crea el directorio .aicontext/</span>
+aicontext console     <span class="muted"># 2. configura con la UI (o edita manifest.yaml)</span>
+aicontext install     <span class="muted"># 3. resuelve paquetes + enlaza + configura MCPs</span></code></pre>
+      <p class="small" style="margin-top:0.6rem;font-style:italic;">Un solo comando (<code>install</code>) resuelve paquetes remotos, enlaza el contexto y configura los MCPs.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 10 · El manifest -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">El corazón: <code>manifest.yaml</code></h2>
+      <p class="small">La fuente de verdad de la configuración: qué asistentes, qué paquetes y qué MCPs quiere el proyecto.</p>
+      <div class="spacer-sm"></div>
+      <div class="compare" style="align-items:stretch;">
+        <div class="panel panel--accent">
+          <pre style="border:none;background:transparent;padding:0;margin:0;max-width:none;"><code><span class="muted"># .aicontext/manifest.yaml</span>
+name: my-application
+
+assistants:
+  - copilot
+  - claude-code
+
+packages:
+  - name: company-standards
+    source: github:inditex/cac-moyaagentrules
+    select:
+      skills: [ aidev-code, conventional-commits ]
+      mcps:   [ github-remote, jira ]</code></pre>
+        </div>
+        <div class="panel panel--muted">
+          <div class="card"><strong class="crimson">assistants</strong><br>A qué asistentes se genera el contexto.</div>
+          <div class="card"><strong class="crimson">packages</strong><br>Estándares de la organización que importas.</div>
+          <div class="card"><strong class="crimson">select</strong><br>Eliges solo lo que necesitas (skills, MCPs…).</div>
+          <div class="card"><strong>Fijado a versión</strong> — recibes los cambios de forma controlada.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ S4 · Sección Compartir -->
+  <section class="slide slide--section">
+    <div class="slide-inner">
+      <div class="roman">Parte IV</div>
+      <div class="spacer-sm"></div>
+      <h2>Compartir con el equipo</h2>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="font-size:var(--h3-size);font-style:italic;color:var(--crimson);">De un setup personal a una capacidad de equipo</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 11 · Config sync -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">La configuración se versiona en Git</h2>
+      <p class="small">Vive en una <strong>rama dedicada</strong> (<code>aicontext</code>), separada del código de la aplicación. Se comparte con <code>push</code> / <code>pull</code>.</p>
+      <div class="spacer-sm"></div>
+      <div class="flow">
+        <svg viewBox="0 0 1000 250" role="img" aria-label="Config sync entre desarrolladores por rama git">
+          <defs>
+            <marker id="ahG" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--crimson)"/></marker>
+            <marker id="ahG2" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--secondary)"/></marker>
+          </defs>
+          <!-- rama central -->
+          <rect x="360" y="95" width="280" height="70" rx="8" fill="var(--accent-light)" stroke="var(--crimson)" stroke-width="1.75"/>
+          <text x="500" y="125" text-anchor="middle" fill="var(--text)" style="font-size:14px;font-weight:600;">Rama aicontext</text>
+          <text x="500" y="146" text-anchor="middle" fill="var(--crimson)" style="font-family:var(--font-mono);font-size:11px;">config versionada · compartida</text>
+          <!-- dev A -->
+          <rect x="40" y="30" width="200" height="56" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="140" y="55" text-anchor="middle" fill="var(--text)" style="font-size:12.5px;font-weight:600;">Dev A</text>
+          <text x="140" y="73" text-anchor="middle" fill="var(--secondary)" style="font-size:10px;">publica la config</text>
+          <!-- dev B -->
+          <rect x="40" y="170" width="200" height="56" rx="6" fill="#fff" stroke="var(--border)" stroke-width="1.25"/>
+          <text x="140" y="195" text-anchor="middle" fill="var(--text)" style="font-size:12.5px;font-weight:600;">Dev B</text>
+          <text x="140" y="213" text-anchor="middle" fill="var(--secondary)" style="font-size:10px;">reutiliza la config</text>
+          <!-- push A -> rama -->
+          <path d="M240,58 C320,58 320,110 358,118" fill="none" stroke="var(--crimson)" stroke-width="1.5" marker-end="url(#ahG)"/>
+          <rect x="262" y="42" width="76" height="15" fill="var(--bg)"/>
+          <text x="300" y="54" text-anchor="middle" fill="var(--crimson)" style="font-family:var(--font-mono);font-size:11px;">config push</text>
+          <!-- rama -> pull B -->
+          <path d="M358,145 C320,155 320,198 242,198" fill="none" stroke="var(--secondary)" stroke-width="1.5" marker-end="url(#ahG2)"/>
+          <rect x="262" y="204" width="76" height="15" fill="var(--bg)"/>
+          <text x="300" y="216" text-anchor="middle" fill="var(--secondary)" style="font-family:var(--font-mono);font-size:11px;">config pull</text>
+          <!-- rama -> install -->
+          <rect x="760" y="95" width="200" height="70" rx="6" fill="#fff" stroke="var(--crimson)" stroke-width="1.5"/>
+          <text x="860" y="125" text-anchor="middle" fill="var(--text)" style="font-size:12.5px;font-weight:600;">install</text>
+          <text x="860" y="146" text-anchor="middle" fill="var(--crimson)" style="font-size:10px;">mismo contexto para todos</text>
+          <line x1="640" y1="130" x2="758" y2="130" stroke="var(--crimson)" stroke-width="1.5" marker-end="url(#ahG)"/>
+        </svg>
+      </div>
+      <p class="small" style="margin-top:0.6rem;font-style:italic;">Todos los desarrolladores instalan la <strong>misma</strong> configuración, use quien use el asistente que use.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 12 · Paquetes y templates -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">Paquetes y plantillas compartibles</h2>
+      <p class="small">La organización publica sus estándares una vez; cada proyecto elige qué necesita.</p>
+      <div class="spacer-sm"></div>
+      <div class="grid-3" style="max-width:900px;margin:0 auto;">
+        <div class="card"><strong class="crimson">Paquetes</strong><br>Publicas un repo con las normas de tu organización. Cada proyecto declara qué importa y a qué versión.</div>
+        <div class="card"><strong class="crimson">Marketplace</strong><br>Un catálogo de paquetes y MCPs listos para añadir desde la consola.</div>
+        <div class="card"><strong class="crimson">Plantillas</strong><br>Bundles que aplican varias reglas, skills, MCPs y tools de golpe (p. ej. <em>ITX Coding</em>).</div>
+      </div>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="color:var(--crimson);font-weight:600;">Un único punto de actualización para todos los repos que lo referencian.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 13 · Workspaces y runtimes -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">Workspaces y runtimes</h2>
+      <p class="small">Un <strong>workspace</strong> es una configuración para un flujo de trabajo concreto. Un <strong>runtime</strong> es dónde se instala y ejecuta.</p>
+      <div class="spacer-sm"></div>
+      <table class="deck-table">
+        <tr><th>Workspace</th><th>Repositorios</th><th>Contexto</th></tr>
+        <tr><td><code>checkout-ui</code></td><td>Solo la SPA</td><td>Reglas web, prompts de UI, MCPs de diseño</td></tr>
+        <tr><td><code>payment-retry</code></td><td>SPA + API</td><td>Reglas full-stack, prompts de API, tools de test</td></tr>
+        <tr><td><code>incident-analysis</code></td><td>Todos los repos</td><td>Prompts de diagnóstico, agentes de review</td></tr>
+      </table>
+      <p class="small" style="margin-top:0.7rem;font-style:italic;color:var(--secondary);">Menos contexto irrelevante = más foco, menos tokens y respuestas más precisas.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 14 · Glosario -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 class="underlined">El vocabulario, en una frase</h2>
+      <div class="spacer-sm"></div>
+      <table class="deck-table">
+        <tr><th>Concepto</th><th>Qué es</th></tr>
+        <tr><td>Fuente de verdad</td><td>Todo el contexto, escrito una vez en <code>.aicontext/</code>.</td></tr>
+        <tr><td>Manifest</td><td>El <code>manifest.yaml</code>: asistentes, paquetes y MCPs del proyecto.</td></tr>
+        <tr><td>Link engine</td><td>Traduce la fuente de verdad al formato de cada asistente al hacer <code>install</code>.</td></tr>
+        <tr><td>Recurso</td><td>Reglas, skills, prompts, agentes, MCPs y tools que guían al asistente.</td></tr>
+        <tr><td>Paquete</td><td>Repo con contexto reutilizable, versionado y compartible entre proyectos.</td></tr>
+        <tr><td>Plantilla</td><td>Bundle que añade varios recursos y configuración de una vez.</td></tr>
+        <tr><td>Workspace</td><td>Configuración para un flujo de trabajo concreto.</td></tr>
+        <tr><td>Runtime</td><td>El directorio local donde se instala y ejecuta un workspace.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ 15 · Recap -->
+  <section class="slide slide--statement">
+    <div class="slide-inner">
+      <h2>Escríbelo <em>una vez</em>.<br>Compártelo con el <em>equipo</em>.<br>Que llegue a <em>cualquier asistente</em>.</h2>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p style="font-size:var(--h3-size);color:var(--secondary);font-style:italic;">IA Context convierte la IA de un setup personal en una capacidad de equipo, repetible y versionada.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 16 · Cierre -->
+  <section class="slide slide--cover">
+    <div class="slide-inner">
+      <h1>Gracias</h1>
+      <div class="diamond-rule"><span>◆</span></div>
+      <p class="small">¿Preguntas? · IA Context · DATARET</p>
+      <div class="spacer-sm"></div>
+      <p class="small mono">aicontext init · aicontext console · aicontext install</p>
+    </div>
+  </section>
+
+  <script src="../shared/js/deck.js"></script>
+</body>
+</html>

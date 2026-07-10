@@ -1,0 +1,8 @@
+{
+  "comensales": [
+    {"nombre": "Ana", "alergias": ["frutos secos"]},
+    {"nombre": "Luis", "alergias": []},
+    {"nombre": "María", "alergias": ["marisco"]},
+    {"nombre": "Pablo", "alergias": []}
+  ]
+}
